@@ -983,7 +983,7 @@
         <div class="magic-banner">
           <div class="magic-sparkles" id="sparkles" aria-hidden="true"></div>
           <h2 class="magic-title">Lấy Link Netflix Free</h2>
-          <p class="magic-sub">Kho Netflix Premium mở cửa — bấm Lấy Link là có ngay, auto mở tab và copy vào clipboard.</p>
+          <p class="magic-sub">Kho Netflix Premium mở cửa — bấm Lấy Link là có ngay, chọn Mở link hoặc Copy PC / Điện thoại tuỳ máy.</p>
           <button class="magic-btn" id="magicBtn">Lấy Link</button>
           <div class="magic-result" id="magicResult"></div>
         </div>
@@ -1199,30 +1199,25 @@
           ? new Date(row.created_at).toLocaleString("vi-VN")
           : "—";
 
-        try {
-          window.open(pc, "_blank", "noopener");
-        } catch (_) {}
-        try {
-          await navigator.clipboard.writeText(pc);
-        } catch (_) {}
-
         result.classList.add("show");
         result.innerHTML = `
-    <h3>${ICON.check} Link đã mở + copy vào clipboard</h3>
+    <h3>${ICON.check} Link đã sẵn sàng — chọn đúng thiết bị</h3>
     <div class="magic-result-meta">
       <span>${ICON.clock} Còn sống: <strong style="color:var(--green)">${esc(ttl)}</strong></span>
       <span>Email: <strong style="color:#fff">${esc(maskEmail(row.email))}</strong></span>
       <span>Tạo lúc: ${esc(created)}</span>
     </div>
     <div class="magic-result-actions">
-      <button class="btn btn-sm nf-btn-pc" id="magicOpen">${ICON.open} Mở lại PC</button>
-      <button class="btn btn-sm btn-copy" id="magicCopyPc">${ICON.copy} Copy PC</button>
-      <button class="btn btn-sm btn-copy" id="magicCopyMb">${ICON.phone} Copy ĐT</button>
+      <button class="btn btn-sm nf-btn-pc" id="magicOpen">${ICON.open} Mở link</button>
+      <button class="btn btn-sm btn-copy" id="magicCopyPc">${ICON.copy} Copy link PC</button>
+      <button class="btn btn-sm btn-copy" id="magicCopyMb">${ICON.phone} Copy link Điện thoại</button>
       <button class="btn btn-sm" id="magicAgain">Lấy link khác</button>
     </div>`;
+        const isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+        const openUrl = isMobileUA ? (mb || pc) : (pc || mb);
         $("#magicOpen").addEventListener("click", () => {
-          window.open(pc, "_blank", "noopener");
-          toast("Đang mở link…");
+          window.open(openUrl, "_blank", "noopener");
+          toast(isMobileUA ? "Đang mở link Điện thoại…" : "Đang mở link PC…");
         });
         $("#magicCopyPc").addEventListener("click", () => {
           navigator.clipboard.writeText(pc);
@@ -1230,7 +1225,7 @@
         });
         $("#magicCopyMb").addEventListener("click", () => {
           navigator.clipboard.writeText(mb);
-          toast("Đã copy link ĐT");
+          toast("Đã copy link Điện thoại");
         });
         $("#magicAgain").addEventListener("click", () => {
           allLinks = allLinks.filter((l) => l.id !== row.id);
@@ -1240,7 +1235,7 @@
 
         btn.disabled = false;
         btn.innerHTML = originalBtn;
-        toast("Link đã mở trong tab mới");
+        toast("Chọn copy PC hoặc Điện thoại tuỳ máy");
       }
 
       function initSparkles() {
