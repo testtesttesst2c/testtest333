@@ -1033,16 +1033,9 @@
         );
 
       const SUPABASE_URL = "https://zjiiraashfqwykbsfmjp.supabase.co";
-      const SUPABASE_ANON_KEY =
-        "sb_publishable_yNPVVTVs3MwBk1LiGxH-Og_njCeTkWE";
-
-      function sbHeaders() {
-        return {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          "Content-Type": "application/json",
-        };
-      }
+      const EDGE_URL = `${SUPABASE_URL}/functions/v1/nf-gen`;
+      // Pass cua user luu localStorage, gui qua header x-access-token.
+      // Edge Function tra 401 neu sai.
 
       function storedPass() {
         return localStorage.getItem("nf_pass") || "";
@@ -1104,18 +1097,29 @@
         open: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>',
       };
 
-      async function fetchLinks() {
+      // Goi Edge Function nf-gen. Function tu xu ly:
+      //   - Co link alive trong kho -> tra link cache
+      //   - Khong co -> gen on-demand tu cookie_pool, tra link tuoi
+      // Tra ve: { link: {...}, source: "cache"|"fresh" } hoac { error: "..." }
+      async function fetchFreshLink() {
         const pass = storedPass();
-        const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_fresh_links`, {
+        const r = await fetch(EDGE_URL, {
           method: "POST",
-          headers: sbHeaders(),
-          body: JSON.stringify({ p_pass: pass }),
+          headers: {
+            "Content-Type": "application/json",
+            "x-access-token": pass,
+          },
+          body: JSON.stringify({}),
         });
-        if (r.status === 400 || r.status === 401 || r.status === 403) {
-          throw new Error("PASS_INVALID");
+        if (r.status === 401) throw new Error("PASS_INVALID");
+        if (r.status === 503) {
+          const body = await r.json().catch(() => ({}));
+          throw new Error("POOL_EMPTY:" + (body.error || "unknown"));
         }
         if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
+        const data = await r.json();
+        if (!data.link) throw new Error("NO_LINK");
+        return data;
       }
       function ttlLabel(iso) {
         if (!iso) return "—";
@@ -1128,46 +1132,33 @@
         return `${m}m`;
       }
 
-      let allLinks = [];
+      let lastPoolSize = null;
 
       async function load() {
         if (!requireGate()) return;
+        // Chi verify pass bang cach goi Edge Function 1 lan.
+        // Khong fetch truoc danh sach - moi lan bam Lay Link se goi Edge Function moi.
         try {
-          const links = await fetchLinks();
-          allLinks = links;
-          $("#countPill").textContent = links.length + " link";
+          const data = await fetchFreshLink();
+          lastPoolSize = data.pool_size ?? null;
+          if (lastPoolSize !== null) {
+            $("#countPill").textContent = lastPoolSize + " link";
+          } else {
+            $("#countPill").textContent = "sẵn sàng";
+          }
         } catch (err) {
           if (err.message === "PASS_INVALID") {
             localStorage.removeItem("nf_pass");
             showGate("Sai access token, nhập lại");
             return;
           }
+          if (err.message && err.message.startsWith("POOL_EMPTY")) {
+            $("#countPill").textContent = "0 link";
+            toast("Kho trống, chờ Olivia cập nhật cookie mới");
+            return;
+          }
           toast("Không tải được: " + err.message);
         }
-      }
-
-      function pickFreshest() {
-        const now = Date.now();
-        const BUFFER_MS = 10 * 60 * 1000;
-        const alive = allLinks.filter((l) => {
-          if (!l.expires_at) return true;
-          return new Date(l.expires_at).getTime() > now + BUFFER_MS;
-        });
-        if (!alive.length) return null;
-        alive.sort((a, b) => {
-          const ea = a.expires_at
-            ? new Date(a.expires_at).getTime()
-            : Number.POSITIVE_INFINITY;
-          const eb = b.expires_at
-            ? new Date(b.expires_at).getTime()
-            : Number.POSITIVE_INFINITY;
-          if (eb !== ea) return eb - ea;
-          const ca = a.created_at ? new Date(a.created_at).getTime() : 0;
-          const cb = b.created_at ? new Date(b.created_at).getTime() : 0;
-          return cb - ca;
-        });
-        const topN = alive.slice(0, Math.min(3, alive.length));
-        return topN[Math.floor(Math.random() * topN.length)];
       }
 
       async function castSpell() {
@@ -1179,17 +1170,37 @@
         btn.innerHTML = '<span class="spinner"></span> Đang lấy link…';
         result.classList.remove("show", "err");
 
-        await new Promise((r) => setTimeout(r, 1100));
-
-        const row = pickFreshest();
-        if (!row) {
-          result.classList.add("show", "err");
-          result.innerHTML = `
-      <h3>${ICON.x} Lỗi</h3>
-      <div class="magic-result-meta">Hết Link</div>`;
+        let data;
+        try {
+          data = await fetchFreshLink();
+        } catch (err) {
           btn.disabled = false;
           btn.innerHTML = originalBtn;
+          result.classList.add("show", "err");
+          if (err.message === "PASS_INVALID") {
+            localStorage.removeItem("nf_pass");
+            showGate("Sai access token, nhập lại");
+            return;
+          }
+          if (err.message && err.message.startsWith("POOL_EMPTY")) {
+            result.innerHTML = `
+      <h3>${ICON.x} Hết Link</h3>
+      <div class="magic-result-meta">Kho rỗng. Chờ Olivia cập nhật cookie mới.</div>`;
+            return;
+          }
+          result.innerHTML = `
+      <h3>${ICON.x} Lỗi kết nối</h3>
+      <div class="magic-result-meta">${esc(err.message)}</div>`;
           return;
+        }
+
+        const row = data.link;
+        if (data.source === "fresh") {
+          toast("Gen tươi — link mới toanh");
+        }
+        if (data.pool_size !== undefined && data.pool_size !== null) {
+          lastPoolSize = data.pool_size;
+          $("#countPill").textContent = data.pool_size + " link";
         }
 
         const pc = row.pc_url || "";
@@ -1228,8 +1239,7 @@
           toast("Đã copy link Điện thoại");
         });
         $("#magicAgain").addEventListener("click", () => {
-          allLinks = allLinks.filter((l) => l.id !== row.id);
-          $("#countPill").textContent = allLinks.length + " link";
+          // Edge Function random trong top 5 moi lan goi, se tra link khac
           castSpell();
         });
 
