@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Cache-Control"
+      content="no-cache, no-store, must-revalidate"
+    />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Netflix Premium Free</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0a0f;
+        --panel: #15151e;
+        --panel2: #1a1a25;
+        --line: #ff1e3c1f;
+        --text: #f0f0f5;
+        --muted: #8b8b9e;
+        --red: #f43f5e;
+        --red2: #fb7185;
+        --red-dark: #e11d48;
+        --green: #14b8a6;
+        --amber: #f97316;
+        --blue: #3b82f6;
+        --font-body:
+          "Inter", -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        --font-display: "Space Grotesk", "Inter", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.55 var(--font-body);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse at 50% 30%,
+            rgba(244, 63, 94, 0.1) 0%,
+            transparent 70%
+          ),
+          linear-gradient(rgba(244, 63, 94, 0.016) 1px, transparent 1px) 0
+            0/60px 60px,
+          linear-gradient(90deg, rgba(244, 63, 94, 0.016) 1px, transparent 1px)
+            0 0/60px 60px;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px 16px 60px;
+      }
+      header.top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+        font-size: 18px;
+        font-family: "Be Vietnam Pro", var(--font-display);
+      }
+      .brand .dot {
+        width: 10px;
+        height: 20px;
+        background: var(--red);
+        border-radius: 2px;
+        box-shadow: 0 0 14px var(--red);
+      }
+      .top-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .count-pill {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid var(--line);
+        background: var(--panel2);
+        color: var(--text);
+        padding: 8px 14px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.15s;
+      }
+      .btn:hover {
+        border-color: #3a3a48;
+        background: #242430;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-sm {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+      .btn-secondary {
+        background: transparent;
+      }
+      .nf-btn-pc {
+        background: linear-gradient(
+          135deg,
+          var(--red-dark),
+          var(--red),
+          var(--red2)
+        );
+        border-color: transparent;
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+      }
+      .nf-btn-pc:hover {
+        filter: brightness(1.1);
+        box-shadow:
+          0 0 10px rgba(244, 63, 94, 0.4),
+          0 0 40px rgba(244, 63, 94, 0.1);
+      }
+      .btn-copy {
+        background: rgba(244, 63, 94, 0.08);
+        border-color: rgba(244, 63, 94, 0.2);
+        color: var(--red2);
+      }
+      .btn-copy:hover {
+        background: rgba(244, 63, 94, 0.15);
+        border-color: rgba(244, 63, 94, 0.4);
+      }
+
+      .nf-link-item {
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 30, 60, 0.04),
+          rgba(15, 15, 25, 0.8)
+        );
+        backdrop-filter: blur(10px) saturate(140%);
+        -webkit-backdrop-filter: blur(10px) saturate(140%);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 30px -14px rgba(0, 0, 0, 0.6);
+        transition:
+          border-color 0.25s ease,
+          box-shadow 0.25s ease,
+          transform 0.25s ease;
+      }
+      .nf-link-item:hover {
+        border-color: rgba(244, 63, 94, 0.4);
+        box-shadow:
+          0 0 20px rgba(244, 63, 94, 0.15),
+          0 0 60px rgba(244, 63, 94, 0.05);
+        transform: translateY(-3px);
+      }
+      .nf-link-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .nf-link-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 120px;
+      }
+
+      .nf-link-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .nf-link-label {
+        font-weight: 700;
+        font-size: 15px;
+        font-family: var(--font-display);
+      }
+      .badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 11px;
+        border-radius: 999px;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+      }
+      .badge-vip {
+        color: var(--red2);
+        background: rgba(244, 63, 94, 0.12);
+        border: 1px solid rgba(244, 63, 94, 0.28);
+      }
+      .badge-std {
+        color: #93c5fd;
+        background: rgba(59, 130, 246, 0.12);
+        border: 1px solid rgba(59, 130, 246, 0.25);
+      }
+      .badge-free {
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      .nf-link-stats {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .nf-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nf-stat strong {
+        color: var(--text);
+      }
+      .nf-stat svg {
+        color: var(--muted);
+      }
+
+      .nf-link-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .nf-link-details span {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(244, 63, 94, 0.08);
+        border-radius: 10px;
+        padding: 9px 12px;
+        transition:
+          background 0.18s,
+          border-color 0.18s;
+      }
+      .nf-link-details span:hover {
+        background: rgba(244, 63, 94, 0.05);
+        border-color: rgba(244, 63, 94, 0.18);
+      }
+      .nf-link-details span strong {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .nf-link-details span em {
+        font-style: normal;
+        color: var(--text);
+        font-size: 13px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .nf-verify-line {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+        font-size: 11.5px;
+        color: var(--green);
+        border-top: 1px dashed var(--line);
+        padding-top: 9px;
+      }
+      .nf-verify-line svg {
+        color: var(--green);
+      }
+      .nf-verify-line span {
+        color: var(--muted);
+      }
+
+      .nf-load-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 999px;
+      }
+      .nf-load-badge.low {
+        background: rgba(20, 184, 166, 0.12);
+        color: var(--green);
+      }
+
+      .nf-assignment {
+        margin-top: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: #101018;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .nf-assignment.is-pending {
+        border-color: #3a3320;
+        background: #15130c;
+      }
+      .nf-assignment.is-done {
+        border-color: #173a28;
+        background: #0d1a12;
+      }
+      .nf-assignment.is-error {
+        border-color: #4a1f22;
+        background: #1a0f10;
+      }
+      .nf-assignment-info {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+        font-size: 12.5px;
+      }
+      .nf-assignment-info svg {
+        color: var(--muted);
+      }
+      .nf-assignment-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--amber);
+      }
+      .nf-assignment.is-done .nf-assignment-status {
+        color: var(--green);
+      }
+      .nf-assignment-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .animate-in {
+        animation: fade 0.25s ease both;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 26px;
+        transform: translateX(-50%);
+        background: #111;
+        border: 1px solid var(--line);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        box-shadow: 0 12px 30px -10px #000;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.2s;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-4px);
+      }
+      .empty,
+      .error-box {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 28px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .error-box {
+        border-color: #4a1f22;
+        color: #ffb4b4;
+      }
+      .mono {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-weight: 700;
+      }
+
+      .gate {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background:
+          radial-gradient(
+            900px 500px at 50% -5%,
+            rgba(244, 63, 94, 0.28),
+            transparent 58%
+          ),
+          radial-gradient(
+            700px 500px at 82% 15%,
+            rgba(190, 18, 60, 0.2),
+            transparent 60%
+          ),
+          #08080c;
+      }
+      .gate.hidden {
+        display: none;
+      }
+      .gate-card {
+        width: 100%;
+        max-width: 390px;
+        text-align: center;
+        background: rgba(24, 24, 32, 0.6);
+        backdrop-filter: blur(20px) saturate(150%);
+        -webkit-backdrop-filter: blur(20px) saturate(150%);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 22px;
+        padding: 34px 30px;
+        box-shadow:
+          0 24px 70px -22px rgba(0, 0, 0, 0.85),
+          inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        animation: fade 0.3s ease both;
+      }
+      .gate-badge {
+        width: 46px;
+        height: 46px;
+        margin: 0 auto 16px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, var(--red2), var(--red));
+        box-shadow: 0 10px 26px -8px var(--red);
+      }
+      .gate-badge span {
+        width: 8px;
+        height: 20px;
+        background: #fff;
+        border-radius: 2px;
+      }
+      .gate-title {
+        font-size: 23px;
+        font-weight: 800;
+        margin: 0 0 6px;
+        letter-spacing: 0.2px;
+        font-family: "Be Vietnam Pro", var(--font-display);
+      }
+      .gate-title b {
+        background: linear-gradient(90deg, var(--red2), #ff6a75);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .gate-sub {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 22px;
+      }
+      .gate-input {
+        width: 100%;
+        padding: 13px 15px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: rgba(10, 10, 16, 0.7);
+        color: var(--text);
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        transition:
+          border-color 0.18s,
+          box-shadow 0.18s;
+      }
+      .gate-input:focus {
+        border-color: var(--red2);
+        box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.18);
+      }
+      .gate-err {
+        color: #ff9a9a;
+        font-size: 12.5px;
+        min-height: 18px;
+        margin: 9px 0 3px;
+      }
+      .gate-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 13px;
+        font-size: 14px;
+        margin-top: 6px;
+      }
+
+      .menu {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 18px;
+        padding: 5px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
+        width: fit-content;
+      }
+      .menu-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        padding: 9px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 13.5px;
+        font-weight: 600;
+        font-family: inherit;
+        transition: 0.18s;
+      }
+      .menu-item:hover {
+        color: var(--text);
+      }
+      .menu-item.active {
+        background: linear-gradient(135deg, var(--red-dark), var(--red));
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(244, 63, 94, 0.3);
+      }
+      .hidden {
+        display: none;
+      }
+      .links-toolbar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 14px;
+      }
+
+      .tv-card {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 28px 26px;
+        border-radius: 16px;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 30, 60, 0.05),
+          rgba(15, 15, 25, 0.85)
+        );
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--line);
+      }
+      .tv-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .tv-title svg {
+        color: var(--red2);
+      }
+      .tv-desc {
+        color: var(--muted);
+        font-size: 13.5px;
+        margin-bottom: 20px;
+      }
+
+      .magic-banner {
+        position: relative;
+        margin: 0 0 24px;
+        background:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(244, 63, 94, 0.25),
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(190, 18, 60, 0.3),
+            transparent 50%
+          ),
+          linear-gradient(135deg, #1a0a14, #2a0a1e 60%, #15030c);
+        border: 1px solid rgba(244, 63, 94, 0.35);
+        border-radius: 24px;
+        padding: 52px 32px 44px;
+        text-align: center;
+        overflow: hidden;
+        box-shadow: 0 20px 60px -20px rgba(244, 63, 94, 0.3);
+      }
+      .magic-banner::before {
+        content: "";
+        position: absolute;
+        inset: -60%;
+        background: conic-gradient(
+          from 0deg,
+          transparent,
+          rgba(244, 63, 94, 0.28),
+          transparent 25%
+        );
+        animation: spin 10s linear infinite;
+        pointer-events: none;
+      }
+      .magic-banner > * {
+        position: relative;
+        z-index: 1;
+      }
+      .magic-sparkles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .sparkle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow:
+          0 0 8px #fff,
+          0 0 18px #fb7185;
+        opacity: 0;
+        animation: twinkle 3s ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: translateY(0) scale(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-14px) scale(1.2);
+        }
+      }
+      .magic-title {
+        font-family: "Be Vietnam Pro", var(--font-display);
+        font-size: 34px;
+        font-weight: 800;
+        margin: 0 0 10px;
+        letter-spacing: 0.3px;
+        background: linear-gradient(90deg, #ff6a75, #fb7185, #e11d48, #ff6a75);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 4s linear infinite;
+      }
+      @keyframes shimmer {
+        to {
+          background-position: 200% 0;
+        }
+      }
+      .magic-sub {
+        color: #c0c0d0;
+        font-size: 14.5px;
+        margin: 0 auto 26px;
+        max-width: 440px;
+        line-height: 1.55;
+      }
+      .magic-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 44px;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        background: linear-gradient(135deg, #e11d48, #f43f5e, #fb7185);
+        color: #fff;
+        border: none;
+        border-radius: 16px;
+        cursor: pointer;
+        box-shadow:
+          0 0 30px rgba(244, 63, 94, 0.55),
+          0 12px 40px -8px rgba(244, 63, 94, 0.7);
+        transition:
+          transform 0.18s,
+          box-shadow 0.18s,
+          filter 0.18s;
+        font-family: "Be Vietnam Pro", sans-serif;
+        text-transform: uppercase;
+      }
+      .magic-btn:hover {
+        transform: translateY(-2px) scale(1.03);
+        box-shadow:
+          0 0 50px rgba(244, 63, 94, 0.85),
+          0 16px 50px -8px rgba(244, 63, 94, 0.9);
+        filter: brightness(1.08);
+      }
+      .magic-btn:active {
+        transform: scale(0.97);
+      }
+      .magic-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .magic-wand {
+        display: inline-block;
+        animation: wandSwish 1.4s ease-in-out infinite;
+      }
+      @keyframes wandSwish {
+        0%,
+        100% {
+          transform: rotate(-8deg);
+        }
+        50% {
+          transform: rotate(8deg);
+        }
+      }
+      .magic-result {
+        margin-top: 26px;
+        padding: 18px 20px;
+        background: rgba(20, 184, 166, 0.08);
+        border: 1px solid rgba(20, 184, 166, 0.3);
+        border-radius: 14px;
+        display: none;
+        text-align: left;
+      }
+      .magic-result.show {
+        display: block;
+        animation: fade 0.35s ease both;
+      }
+      .magic-result.err {
+        background: rgba(244, 63, 94, 0.08);
+        border-color: rgba(244, 63, 94, 0.3);
+      }
+      .magic-result h3 {
+        margin: 0 0 8px;
+        color: #fff;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .magic-result-meta {
+        color: var(--muted);
+        font-size: 12.5px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .magic-result-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .kho-details {
+        margin-top: 8px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(21, 21, 30, 0.5);
+        overflow: hidden;
+      }
+      .kho-details > summary {
+        padding: 14px 18px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13.5px;
+        color: var(--muted);
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        user-select: none;
+      }
+      .kho-details > summary::-webkit-details-marker {
+        display: none;
+      }
+      .kho-details > summary::before {
+        content: "▶";
+        font-size: 10px;
+        transition: transform 0.2s;
+        color: var(--red2);
+      }
+      .kho-details[open] > summary::before {
+        transform: rotate(90deg);
+      }
+      .kho-details > summary:hover {
+        color: var(--text);
+      }
+      .kho-details-body {
+        padding: 4px 18px 18px;
+      }
+
+      @media (max-width: 640px) {
+        .magic-banner {
+          padding: 40px 20px 36px;
+        }
+        .magic-title {
+          font-size: 26px;
+        }
+        .magic-btn {
+          padding: 16px 32px;
+          font-size: 15px;
+        }
+        .nf-link-item {
+          flex-direction: column;
+          padding: 15px 15px;
+        }
+        .nf-link-right {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          min-width: 0;
+          width: 100%;
+        }
+        .nf-link-right .nf-btn-pc {
+          flex: 1;
+          justify-content: center;
+        }
+        .nf-link-details {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .nf-link-details span {
+          padding: 8px 10px;
+        }
+        .nf-link-stats {
+          gap: 12px;
+        }
+        .wrap {
+          padding: 16px 12px 50px;
+        }
+      }
+      @media (max-width: 360px) {
+        .nf-link-details {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gate" class="gate hidden">
+      <div class="gate-card">
+        <div class="gate-badge"><span></span></div>
+        <h1 class="gate-title">Netflix <b>Premium Free</b></h1>
+        <p class="gate-sub">Nhập access token để tiếp tục</p>
+        <input
+          id="gateInput"
+          class="gate-input"
+          type="password"
+          placeholder="Access token"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div id="gateErr" class="gate-err"></div>
+        <button id="gateBtn" class="btn nf-btn-pc gate-btn">Vào</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand"><span class="dot"></span> Netflix Premium Free</div>
+        <div class="top-actions">
+          <span class="count-pill" id="countPill">0 link</span>
+          <button class="btn btn-sm" id="refreshBtn">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"
+              ></path>
+              <path d="M21 3v5h-5"></path>
+              <path
+                d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"
+              ></path>
+              <path d="M8 16H3v5"></path>
+            </svg>
+            Tải lại
+          </button>
+        </div>
+      </header>
+      <nav class="menu">
+        <button class="menu-item active" data-tab="links">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+            ></path>
+            <path
+              d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+            ></path>
+          </svg>
+          Links
+        </button>
+        <button class="menu-item" data-tab="tv">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+            <line x1="8" x2="16" y1="21" y2="21"></line>
+            <line x1="12" x2="12" y1="17" y2="21"></line>
+          </svg>
+          TV Login
+        </button>
+      </nav>
+
+      <section id="tab-links">
+        <div class="magic-banner">
+          <div class="magic-sparkles" id="sparkles" aria-hidden="true"></div>
+          <h2 class="magic-title">Lấy Link Netflix Free</h2>
+          <p class="magic-sub">Kho Netflix Premium mở cửa — bấm Lấy Link là có ngay, auto mở tab và copy vào clipboard.</p>
+          <button class="magic-btn" id="magicBtn">Lấy Link</button>
+          <div class="magic-result" id="magicResult"></div>
+        </div>
+      </section>
+
+      <section id="tab-tv" class="hidden">
+        <div class="tv-card">
+          <h3 class="tv-title">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+              <line x1="8" x2="16" y1="21" y2="21"></line>
+              <line x1="12" x2="12" y1="17" y2="21"></line>
+            </svg>
+            Đăng Nhập Netflix Trên TV
+          </h3>
+          <p class="tv-desc">
+            Chức năng TV Login tạm thời tắt trong bản tự host. Dùng tab Links để
+            lấy mã nftoken, rồi đăng nhập trên trình duyệt.
+          </p>
+        </div>
+      </section>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const $ = (s, el = document) => el.querySelector(s);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+
+      const SUPABASE_URL = "https://zjiiraashfqwykbsfmjp.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "sb_publishable_yNPVVTVs3MwBk1LiGxH-Og_njCeTkWE";
+
+      function sbHeaders() {
+        return {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          "Content-Type": "application/json",
+        };
+      }
+
+      function storedPass() {
+        return localStorage.getItem("nf_pass") || "";
+      }
+      function showGate(msg) {
+        $("#gateErr").textContent = msg || "";
+        $("#gate").classList.remove("hidden");
+        const inp = $("#gateInput");
+        inp.value = "";
+        setTimeout(() => inp.focus(), 60);
+      }
+      function hideGate() {
+        $("#gate").classList.add("hidden");
+      }
+      function submitGate() {
+        const t = $("#gateInput").value.trim();
+        if (!t) {
+          $("#gateErr").textContent = "Nhập access token";
+          return;
+        }
+        localStorage.setItem("nf_pass", t);
+        hideGate();
+        load();
+      }
+      function requireGate() {
+        if (!storedPass()) {
+          showGate();
+          return false;
+        }
+        return true;
+      }
+
+      function toast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove("show"), 1800);
+      }
+
+      function maskEmail(email) {
+        if (!email || !email.includes("@")) return email || "—";
+        const [u, d] = email.split("@");
+        if (u.length <= 3) return u[0] + "***@" + d;
+        return u.slice(0, 2) + "***" + u.slice(-1) + "@" + d;
+      }
+      const ICON = {
+        users:
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>',
+        clock:
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>',
+        check:
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg>',
+        dot: '<svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="10"></circle></svg>',
+        x: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>',
+        copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>',
+        phone:
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"></rect><path d="M12 18h.01"></path></svg>',
+        open: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>',
+      };
+
+      async function fetchLinks() {
+        const pass = storedPass();
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_fresh_links`, {
+          method: "POST",
+          headers: sbHeaders(),
+          body: JSON.stringify({ p_pass: pass }),
+        });
+        if (r.status === 400 || r.status === 401 || r.status === 403) {
+          throw new Error("PASS_INVALID");
+        }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }
+      function ttlLabel(iso) {
+        if (!iso) return "—";
+        const ms = new Date(iso).getTime() - Date.now();
+        if (ms <= 0) return "hết hạn";
+        const h = Math.floor(ms / 3600000),
+          m = Math.floor((ms % 3600000) / 60000);
+        if (h >= 24) return `${Math.floor(h / 24)}d ${h % 24}h`;
+        if (h) return `${h}h ${m}m`;
+        return `${m}m`;
+      }
+
+      let allLinks = [];
+
+      async function load() {
+        if (!requireGate()) return;
+        try {
+          const links = await fetchLinks();
+          allLinks = links;
+          $("#countPill").textContent = links.length + " link";
+        } catch (err) {
+          if (err.message === "PASS_INVALID") {
+            localStorage.removeItem("nf_pass");
+            showGate("Sai access token, nhập lại");
+            return;
+          }
+          toast("Không tải được: " + err.message);
+        }
+      }
+
+      function pickFreshest() {
+        const now = Date.now();
+        const BUFFER_MS = 10 * 60 * 1000;
+        const alive = allLinks.filter((l) => {
+          if (!l.expires_at) return true;
+          return new Date(l.expires_at).getTime() > now + BUFFER_MS;
+        });
+        if (!alive.length) return null;
+        alive.sort((a, b) => {
+          const ea = a.expires_at
+            ? new Date(a.expires_at).getTime()
+            : Number.POSITIVE_INFINITY;
+          const eb = b.expires_at
+            ? new Date(b.expires_at).getTime()
+            : Number.POSITIVE_INFINITY;
+          if (eb !== ea) return eb - ea;
+          const ca = a.created_at ? new Date(a.created_at).getTime() : 0;
+          const cb = b.created_at ? new Date(b.created_at).getTime() : 0;
+          return cb - ca;
+        });
+        const topN = alive.slice(0, Math.min(3, alive.length));
+        return topN[Math.floor(Math.random() * topN.length)];
+      }
+
+      async function castSpell() {
+        if (!requireGate()) return;
+        const btn = $("#magicBtn");
+        const result = $("#magicResult");
+        btn.disabled = true;
+        const originalBtn = btn.innerHTML;
+        btn.innerHTML = '<span class="spinner"></span> Đang lấy link…';
+        result.classList.remove("show", "err");
+
+        await new Promise((r) => setTimeout(r, 1100));
+
+        const row = pickFreshest();
+        if (!row) {
+          result.classList.add("show", "err");
+          result.innerHTML = `
+      <h3>${ICON.x} Lỗi</h3>
+      <div class="magic-result-meta">Hết Link</div>`;
+          btn.disabled = false;
+          btn.innerHTML = originalBtn;
+          return;
+        }
+
+        const pc = row.pc_url || "";
+        const mb = row.mobile_url || "";
+        const ttl = ttlLabel(row.expires_at);
+        const created = row.created_at
+          ? new Date(row.created_at).toLocaleString("vi-VN")
+          : "—";
+
+        try {
+          window.open(pc, "_blank", "noopener");
+        } catch (_) {}
+        try {
+          await navigator.clipboard.writeText(pc);
+        } catch (_) {}
+
+        result.classList.add("show");
+        result.innerHTML = `
+    <h3>${ICON.check} Link đã mở + copy vào clipboard</h3>
+    <div class="magic-result-meta">
+      <span>${ICON.clock} Còn sống: <strong style="color:var(--green)">${esc(ttl)}</strong></span>
+      <span>Email: <strong style="color:#fff">${esc(maskEmail(row.email))}</strong></span>
+      <span>Tạo lúc: ${esc(created)}</span>
+    </div>
+    <div class="magic-result-actions">
+      <button class="btn btn-sm nf-btn-pc" id="magicOpen">${ICON.open} Mở lại PC</button>
+      <button class="btn btn-sm btn-copy" id="magicCopyPc">${ICON.copy} Copy PC</button>
+      <button class="btn btn-sm btn-copy" id="magicCopyMb">${ICON.phone} Copy ĐT</button>
+      <button class="btn btn-sm" id="magicAgain">Lấy link khác</button>
+    </div>`;
+        $("#magicOpen").addEventListener("click", () => {
+          window.open(pc, "_blank", "noopener");
+          toast("Đang mở link…");
+        });
+        $("#magicCopyPc").addEventListener("click", () => {
+          navigator.clipboard.writeText(pc);
+          toast("Đã copy link PC");
+        });
+        $("#magicCopyMb").addEventListener("click", () => {
+          navigator.clipboard.writeText(mb);
+          toast("Đã copy link ĐT");
+        });
+        $("#magicAgain").addEventListener("click", () => {
+          allLinks = allLinks.filter((l) => l.id !== row.id);
+          $("#countPill").textContent = allLinks.length + " link";
+          castSpell();
+        });
+
+        btn.disabled = false;
+        btn.innerHTML = originalBtn;
+        toast("Link đã mở trong tab mới");
+      }
+
+      function initSparkles() {
+        const box = $("#sparkles");
+        if (!box) return;
+        box.innerHTML = "";
+        for (let i = 0; i < 24; i++) {
+          const s = document.createElement("div");
+          s.className = "sparkle";
+          s.style.left = (Math.random() * 100).toFixed(2) + "%";
+          s.style.top = (Math.random() * 100).toFixed(2) + "%";
+          s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s";
+          s.style.animationDuration =
+            (2 + Math.random() * 2.5).toFixed(2) + "s";
+          box.appendChild(s);
+        }
+      }
+
+      $("#gateBtn").addEventListener("click", submitGate);
+      $("#gateInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submitGate();
+      });
+      $("#refreshBtn").addEventListener("click", load);
+      $("#magicBtn").addEventListener("click", castSpell);
+      initSparkles();
+
+      document.querySelectorAll(".menu-item").forEach((mi) => {
+        mi.addEventListener("click", () => {
+          document
+            .querySelectorAll(".menu-item")
+            .forEach((x) => x.classList.remove("active"));
+          mi.classList.add("active");
+          const tab = mi.dataset.tab;
+          $("#tab-links").classList.toggle("hidden", tab !== "links");
+          $("#tab-tv").classList.toggle("hidden", tab !== "tv");
+        });
+      });
+
+      if (storedPass()) {
+        hideGate();
+        load();
+      } else {
+        showGate();
+      }
+    </script>
+  </body>
+</html>
