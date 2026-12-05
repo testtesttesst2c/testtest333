@@ -1097,19 +1097,24 @@
         open: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>',
       };
 
-      // Goi Edge Function nf-gen. Function tu xu ly:
-      //   - Co link alive trong kho -> tra link cache
-      //   - Khong co -> gen on-demand tu cookie_pool, tra link tuoi
-      // Tra ve: { link: {...}, source: "cache"|"fresh" } hoac { error: "..." }
-      async function fetchFreshLink() {
+      // Track cac link user da xem trong session nay de tranh gen trung
+      let shownTokens = [];
+      let shownCookieKeys = [];
+
+      async function fetchFreshLink(opts = {}) {
         const pass = storedPass();
+        const payload = {
+          fresh: !!opts.fresh,
+          exclude_tokens: shownTokens,
+          exclude_cookie_keys: shownCookieKeys,
+        };
         const r = await fetch(EDGE_URL, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "x-access-token": pass,
           },
-          body: JSON.stringify({}),
+          body: JSON.stringify(payload),
         });
         if (r.status === 401) throw new Error("PASS_INVALID");
         if (r.status === 503) {
@@ -1119,6 +1124,12 @@
         if (!r.ok) throw new Error("HTTP " + r.status);
         const data = await r.json();
         if (!data.link) throw new Error("NO_LINK");
+        // Ghi lai de lan sau khong tra trung
+        if (data.link.token) shownTokens.push(data.link.token);
+        if (data.link.cookie_key) shownCookieKeys.push(data.link.cookie_key);
+        // Chi giu toi da 50 ban ghi gan nhat de tranh request qua dai
+        if (shownTokens.length > 50) shownTokens = shownTokens.slice(-50);
+        if (shownCookieKeys.length > 50) shownCookieKeys = shownCookieKeys.slice(-50);
         return data;
       }
       function ttlLabel(iso) {
