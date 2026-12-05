@@ -1119,17 +1119,21 @@
         if (r.status === 401) throw new Error("PASS_INVALID");
         if (r.status === 503) {
           const body = await r.json().catch(() => ({}));
+          if (body.error === "all_cookies_shown") {
+            // Reset session de user co the quay vong
+            shownTokens = [];
+            shownCookieKeys = [];
+            throw new Error(
+              "ALL_SHOWN:" + (body.total_cookies || 0),
+            );
+          }
           throw new Error("POOL_EMPTY:" + (body.error || "unknown"));
         }
         if (!r.ok) throw new Error("HTTP " + r.status);
         const data = await r.json();
         if (!data.link) throw new Error("NO_LINK");
-        // Ghi lai de lan sau khong tra trung
         if (data.link.token) shownTokens.push(data.link.token);
         if (data.link.cookie_key) shownCookieKeys.push(data.link.cookie_key);
-        // Chi giu toi da 50 ban ghi gan nhat de tranh request qua dai
-        if (shownTokens.length > 50) shownTokens = shownTokens.slice(-50);
-        if (shownCookieKeys.length > 50) shownCookieKeys = shownCookieKeys.slice(-50);
         return data;
       }
       function ttlLabel(iso) {
@@ -1191,6 +1195,13 @@
           if (err.message === "PASS_INVALID") {
             localStorage.removeItem("nf_pass");
             showGate("Sai access token, nhập lại");
+            return;
+          }
+          if (err.message && err.message.startsWith("ALL_SHOWN")) {
+            const total = err.message.split(":")[1] || "?";
+            result.innerHTML = `
+      <h3>${ICON.x} Hết acc tươi cho lần này</h3>
+      <div class="magic-result-meta">Đã duyệt hết ${esc(total)} acc trong kho. Bấm Lấy Link lần nữa để quay vòng.</div>`;
             return;
           }
           if (err.message && err.message.startsWith("POOL_EMPTY")) {
